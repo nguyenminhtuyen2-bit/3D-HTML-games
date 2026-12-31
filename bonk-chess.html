@@ -12,7 +12,7 @@
 html,body{height:100%}
 body{margin:0;color-scheme:light;color:var(--ink);background:#79cfec;font:600 16px/1.45 Nunito,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 372px;overflow:hidden}
 h1,h2,h3{font-family:var(--big);font-weight:400;line-height:1.05;margin:0}
-#stage{position:relative;overflow:hidden;background:linear-gradient(#4fb9e3,#a5e2f0 62%,#e4f7f1)}
+#stage{container:stage/size;position:relative;overflow:hidden;background:linear-gradient(#4fb9e3,#a5e2f0 62%,#e4f7f1)}
 #view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline-offset:-5px}
 #side{background:var(--paper);overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
 #side section{display:flex;flex-direction:column;gap:14px}
@@ -37,7 +37,14 @@ body:not([data-mode=lesson]) #lesbtn{display:none}
 #acts{display:flex;flex-wrap:wrap;gap:8px}#acts:not(:empty){margin-top:10px}
 #foebar{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:18px;padding:6px 16px 6px 8px;pointer-events:none}
 #foebar img{width:48px;height:48px}#foebar b{font:400 19px/1.1 var(--big);display:block}#foebar small{font:600 14px Nunito,system-ui,sans-serif}#turn{font-size:15px}#turn.you{color:var(--teal);font-weight:800}
-#camera{position:absolute;right:12px;top:12px;background:var(--paper);border:0}
+#corner{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#corner button{background:var(--paper);border-color:var(--paper)}#corner #opts{background:var(--sun);border-color:var(--sun)}#corner button:hover{border-color:var(--ink)}
+#foebar{max-width:calc(100% - 170px)}#foebar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-panel=closed]{grid-template-columns:minmax(0,1fr)}body[data-panel=closed] #side{display:none}
+#stage #coach{position:absolute;left:14px;top:88px;width:240px;max-height:calc(100% - 100px);overflow-y:auto;grid-template-columns:minmax(0,1fr);gap:0}
+#stage #coach img{width:64px;height:64px;margin:0 0 -6px 8px}#stage #say{border-radius:18px;font-size:16px;min-height:0}
+#stage #say:has(#acts:not(:empty)){box-shadow:inset 0 0 0 4px var(--sun)}
+@container stage (max-aspect-ratio:5/4){#stage #coach{top:auto;bottom:12px;left:50%;translate:-50% 0;width:min(560px,100% - 20px);max-height:60%;grid-template-columns:52px minmax(0,1fr);gap:8px;align-items:end}#stage #coach img{width:52px;height:52px;margin:0}#stage #say{border-radius:18px 18px 18px 4px}}
+@container stage (max-height:480px){#stage #coach{top:72px;max-height:calc(100% - 80px)}#stage #coach img{display:none}#stage #say{font-size:15px;padding:9px 12px}}
 .won{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}.won span{font-size:21px;line-height:1.2;overflow-wrap:anywhere}.won i{font-size:14px;font-style:normal;color:#6b5a72}.won b{font:400 20px/1 var(--big)}
 .won .lab{font-size:15px}label{display:grid;gap:4px}input{font:800 18px/1.2 Nunito,system-ui,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;min-height:48px;padding:8px 14px;width:100%}
 #moves{display:flex;gap:6px;list-style-position:inside;overflow-x:auto;margin:0;padding:0 0 6px;font-size:14px;counter-reset:n}#moves li{list-style:none;flex:none;background:#fff;border-radius:8px;padding:3px 8px;counter-increment:n}#moves li::before{content:counter(n) ". ";color:#6b5a72}
@@ -50,26 +57,27 @@ body:not([data-mode=lesson]) #lesbtn{display:none}
 #loading,#fail{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:400 30px/1.2 var(--big);background:#79cfec;padding:24px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:860px){
- body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ body,body[data-panel=closed]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ body[data-panel=closed]{grid-template-rows:minmax(0,1fr)}
  #side{padding:12px 14px;gap:10px;max-height:46dvh}
  body[data-mode=home] #side,body[data-mode=lessons] #side,body[data-mode=duo] #side{max-height:62dvh}
  #side section{gap:10px}h1{font-size:34px}
  #home{display:grid}
  #coach{grid-template-columns:48px minmax(0,1fr)}#coach img{width:48px;height:48px}#say{font-size:16px;padding:9px 12px;min-height:52px}
- #foebar{left:8px;top:8px;padding:3px 12px 3px 5px}#foebar img{width:38px;height:38px}#camera{right:8px;top:8px}
+ #foebar{left:8px;top:8px;padding:3px 12px 3px 5px}#foebar img{width:38px;height:38px}#corner{right:8px;top:8px}
  body[data-mode=game] #coach{order:-1}
  #lessonlist{grid-template-columns:1fr 1fr}#lessonlist button{font-size:15px;padding:4px 8px;gap:6px}
  .go{min-height:52px}
 }
 @media(max-width:860px) and (min-width:560px){#foes{grid-template-columns:repeat(10,minmax(0,1fr))}#foes button{font-size:13px}#foes span{display:none}}
-@media(max-height:520px) and (min-width:640px){body{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}#side,body[data-mode] #side{max-height:none;padding:12px}#foes{grid-template-columns:repeat(5,minmax(0,1fr))}h1{font-size:30px}}
+@media(max-height:520px) and (min-width:640px){body{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}body[data-panel=closed]{grid-template-columns:minmax(0,1fr)}#side,body[data-mode] #side{max-height:none;padding:12px}#foes{grid-template-columns:repeat(5,minmax(0,1fr))}h1{font-size:30px}}
 </style>
 </head>
 <body data-mode="home">
 <main id="stage">
   <canvas id="view" tabindex="0" aria-label="Chess board. Use the arrow keys to move around and Enter to pick up or place a piece."></canvas>
   <div id="foebar" hidden><img id="foepic" alt=""><div><b><span id="foename"></span> <small id="foelevel"></small></b><span id="turn" role="status"></span></div></div>
-  <button id="camera">Reset view</button>
+  <div id="corner"><button id="opts" aria-controls="side" aria-expanded="false" hidden>Options</button><button id="camera">Reset view</button></div>
   <div id="promo" class="sheet" role="dialog" aria-label="Choose a piece" hidden><div><h2>Your pawn made it!</h2><p>What should it become?</p><div class="row"><button value="5"><span>♛</span>Queen</button><button value="4"><span>♜</span>Rook</button><button value="3"><span>♝</span>Bishop</button><button value="2"><span>♞</span>Knight</button></div></div></div>
   <div id="end" class="sheet" role="dialog" aria-labelledby="endh" hidden><div><img id="endpic" alt=""><h2 id="endh"></h2><div id="endstars"></div><p id="endt"></p><p id="endnote"></p><button id="endnext" class="main go"></button><div class="row"><button id="endagain">Play again</button><button id="endlook">See the board</button></div><button class="home">Back to the start</button></div></div>
   <div id="loading">Setting up the board…</div>
@@ -786,18 +794,19 @@ function makeWorld(canvas) {
     dYaw = Math.abs(from) > 3.1 ? PI : from; const a = dYaw; pitch = p0; target.z = z0;
     await tw(950, k => { if (id !== swing) return; dYaw = a * (1 - k); target.z = z0 + (z1 - z0) * k; pitch = p0 + (1 - p0) * k; }, 'io'); if (id === swing) { dYaw = 0; fit(); }
   }
-  const target = V(0, 0, 0); let dist = 20, W = 1, H = 1;
+  const target = V(0, 0, 0); let dist = 20, W = 1, H = 1, layout = () => [0, 0]; // layout(width, height) gives the pixels kept free on the left and at the bottom
   function place(d) { const y = yaw0 + dYaw; cam.position.set(target.x + Math.sin(y) * Math.cos(pitch) * d, target.y + Math.sin(pitch) * d, target.z + Math.cos(y) * Math.cos(pitch) * d); cam.lookAt(target); cam.updateMatrixWorld(); }
   function fit() { // smallest distance at which the board and the animal are on screen, then centre them
     const s = Math.cos(yaw0), pts = []; for (const x of [-4.65, 4.65]) { pts.push(V(x, 0, 4.7 * s), V(x, .9, -4.7 * s)); } pts.push(V(0, 2.35, -5.7 * s), V(0, -.2, 4.75 * s));
+    const [left, low] = layout(W, H), fx = (W - left) / W, fy = (H - low) / H; cam.clearViewOffset();
     const keep = [dYaw, pitch]; dYaw = 0; pitch = 1; target.set(0, 0, 0);
     for (let n = 0; n < 6; n++) {
       let lo = 8, hi = 90;
-      for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; place(m); let y1 = -9, y0 = 9, xm = 0; for (const p of pts) { const q = p.clone().project(cam); y1 = Math.max(y1, q.y); y0 = Math.min(y0, q.y); xm = Math.max(xm, Math.abs(q.x)); } if (xm < .97 && y1 - y0 < 1.9) hi = m; else lo = m; }
+      for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; place(m); let y1 = -9, y0 = 9, xm = 0; for (const p of pts) { const q = p.clone().project(cam); y1 = Math.max(y1, q.y); y0 = Math.min(y0, q.y); xm = Math.max(xm, Math.abs(q.x)); } if (xm < .97 * fx && y1 - y0 < 1.9 * fy) hi = m; else lo = m; }
       dist = hi; place(dist); let y1 = -9, y0 = 9; for (const p of pts) { const q = p.clone().project(cam); y1 = Math.max(y1, q.y); y0 = Math.min(y0, q.y); }
       target.z += -(y1 + y0) / 2 * Math.tan(cam.fov * PI / 360) * dist * s / Math.sin(pitch);
     }
-    [dYaw, pitch] = keep;
+    [dYaw, pitch] = keep; if (left || low) cam.setViewOffset(W, H, -left / 2, low / 2, W, H);
   }
   function resize() { const r = canvas.parentElement.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); fit(); }
   const ro = new ResizeObserver(resize); ro.observe(canvas.parentElement);
@@ -805,10 +814,10 @@ function makeWorld(canvas) {
   function zoomBy(f) { zoom = Math.max(.55, Math.min(1.35, zoom * f)); }
   const ray = new THREE.Raycaster(), ground = new THREE.Plane(V(0, 1, 0), 0);
   function pick(x, y, lift = 0) {
-    const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), cam);
+    const r = canvas.getBoundingClientRect(); const at2 = new THREE.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2); ray.setFromCamera(at2, cam);
     let piece = -1, best = 1e9; const p = V(0, 0, 0);
     for (const s in men) { // a simple capsule-like box round each piece
-      const m = men[s], h = HEIGHT[m.userData.type], c = m.position, b = new THREE.Box3(V(c.x - .27, 0, c.z - .27), V(c.x + .27, h, c.z + .27)); if (ray.ray.intersectBox(b, p)) { const d = p.distanceTo(cam.position); if (d < best) { best = d; piece = +s; } }
+      const m = men[s], h = HEIGHT[m.userData.type], c = m.position, b = new THREE.Box3(V(c.x - .27, 0, c.z - .27), V(c.x + .27, h, c.z + .27)); if (ray.ray.intersectBox(b, p)) { p.set(c.x, h * .45, c.z).project(cam); const d = Math.hypot((p.x - at2.x) * r.width, (p.y - at2.y) * r.height); if (d < best) { best = d; piece = +s; } } // when pieces overlap, the one whose middle is closest to the finger wins
     }
     ground.constant = -lift; const hit = ray.ray.intersectPlane(ground, p); let square = -1; if (hit) { const f = Math.round(p.x + 3.5), q = Math.round(3.5 - p.z); if (f >= 0 && f < 8 && q >= 0 && q < 8) square = q * 16 + f; }
     return { piece, square, x: p.x, z: p.z };
@@ -848,7 +857,7 @@ function makeWorld(canvas) {
     place(dist * zoom); renderer.render(scene, cam);
   }
   resize(); requestAnimationFrame(frame);
-  return { turn, get yaw() { return yaw0 + dYaw; }, setup, move, capture, promote, finale, mark, setStars, animal, portraits, view, orbit, zoomBy, pick, carry, drop, screen, nudge, shake, wake, snd, burst, word, at, wait, resetView: () => view(Math.cos(yaw0)), set mood(m) { mood = m; }, set sound(v) { sound = v; }, set speed(v) { speed = v; }, set force(v) { force = v; }, get fps() { return fps; }, get men() { return men; }, get extras() { return extras.size; }, get calls() { return renderer.info.render.calls; } };
+  return { turn, get yaw() { return yaw0 + dYaw; }, setup, move, capture, promote, finale, mark, setStars, animal, portraits, view, orbit, zoomBy, pick, carry, drop, screen, nudge, shake, wake, snd, burst, word, at, wait, refit: resize, set layout(f) { layout = f; }, resetView: () => view(Math.cos(yaw0)), set mood(m) { mood = m; }, set sound(v) { sound = v; }, set speed(v) { speed = v; }, set force(v) { force = v; }, get fps() { return fps; }, get men() { return men; }, get extras() { return extras.size; }, get calls() { return renderer.info.render.calls; } };
 }
 
 </script>
@@ -884,7 +893,7 @@ function makeWorld(canvas) {
   const ask = (fn, ...args) => new Promise(res => { const d = { id: ++jobId, fn, args, fen: base, moves: [...moves] }; if (worker) { jobs[d.id] = { res, d }; worker.postMessage(d); } else local({ res, d }); });
 
   // ---- state ----
-  let mode = 'home', base = START, moves = [], sans = [], me = 1, level = prog.level, gen = 0, busy = false, over = false, sel = -1, cursor = -1, last = null, hintStep = 0, hint = null, helped = 0, lesson = null, pend = null, resultText = '', two = false;
+  let mode = 'home', base = START, moves = [], sans = [], me = 1, level = prog.level, gen = 0, busy = false, over = false, sel = -1, cursor = -1, last = null, hintStep = 0, hint = null, helped = 0, lesson = null, pend = null, resultText = '', two = false, panel = false;
   const human = () => mode === 'game' ? two || E.side === me : mode === 'lesson';
   const nameOf = c => prog.names[c > 0 ? 0 : 1] || (c > 0 ? 'Cream' : 'Purple');
   const foe = () => FOES[level - 1];
@@ -1032,7 +1041,14 @@ function makeWorld(canvas) {
   }
 
   // ---- screens ----
-  function show(m) { mode = m; for (const s of ['home', 'duo', 'game', 'lessons', 'lesson']) $(s).hidden = s !== m; document.body.dataset.mode = m; $('coach').hidden = m === 'home' || m === 'lessons' || m === 'duo'; $('spinrow').hidden = !two; $('foebar').hidden = m !== 'game'; $('side').scrollTop = 0; }
+  // During a game the options stay closed, so the board gets the whole screen and Shelly floats beside it.
+  const wide = (w, h) => w / h > 1.25, closed = () => mode === 'game' && !panel;
+  W.layout = (w, h) => !closed() ? [0, 0] : wide(w, h) ? [262, 0] : [0, 150];
+  function options(open) {
+    panel = open; const c = closed(); document.body.dataset.panel = c ? 'closed' : 'open'; $('opts').hidden = mode !== 'game'; $('opts').textContent = panel ? 'Hide options' : 'Options'; $('opts').setAttribute('aria-expanded', panel);
+    if (c) $('stage').insertBefore($('coach'), $('promo')); else $('side').insertBefore($('coach'), $('game')); W.refit(); if (!c) $('moves').scrollLeft = 1e6;
+  }
+  function show(m) { mode = m; for (const s of ['home', 'duo', 'game', 'lessons', 'lesson']) $(s).hidden = s !== m; document.body.dataset.mode = m; $('coach').hidden = m === 'home' || m === 'lessons' || m === 'duo'; $('spinrow').hidden = !two; $('foebar').hidden = m !== 'game'; $('side').scrollTop = 0; options(false); }
   function home() {
     reset(); two = false; show('home'); base = START; moves = []; sans = []; E.load(START); W.setup(E.board); W.view(1); W.mark([]); draw(); W.animal(FOES[prog.level - 1][0]);
     const s = read('bonk.game'); $('resume').hidden = !(s && s.moves && s.moves.length); if (!$('resume').hidden) $('resume').textContent = `Continue against ${FOES[s.level - 1][1]}`; const d = read('bonk.two'); $('resume2').hidden = !(d && d.moves && d.moves.length); $('resume2').textContent = `Continue ${nameOf(1)} against ${nameOf(-1)}`;
@@ -1140,7 +1156,7 @@ function makeWorld(canvas) {
   for (const c of [1, -1, 0]) $('side' + c).onclick = () => { prog.side = c; saveProg(); draw(); };
   $('undo').onclick = () => { undo(); say('Rewind! Have another go.'); }; $('hint').onclick = askHint; $('again').onclick = () => { if (moves.length < 2 || over) { two ? startTwo() : start(); } else say('Start this game over from the beginning?', [['Yes, start over', () => two ? startTwo() : start(), 1], ['No, keep playing', () => say('Okay! Carry on.')]]); };
   for (const b of document.querySelectorAll('.home')) b.onclick = home; $('endagain').onclick = () => { if (two) return startTwo(); prog.level = level; start(); }; $('endnext').onclick = () => { prog.level = Math.min(10, level + 1); saveProg(); start(); }; $('endlook').onclick = () => { $('end').hidden = true; };
-  $('back').onclick = lessonList; $('retry').onclick = () => openLesson(lesson.i, lesson.n); $('camera').onclick = () => W.resetView();
+  $('back').onclick = lessonList; $('retry').onclick = () => openLesson(lesson.i, lesson.n); $('opts').onclick = () => options(!panel); $('camera').onclick = () => W.resetView();
   for (const b of $('promo').querySelectorAll('button')) b.onclick = () => pend && pend(+b.value);
   const toggle = (id, key, fn) => { const b = $(id), set = () => { b.setAttribute('aria-pressed', !!prog[key]); fn && fn(prog[key]); }; b.onclick = () => { prog[key] = !prog[key]; saveProg(); set(); }; set(); };
   toggle('tcoach', 'coach', () => paint()); toggle('tspin', 'spin', v => { if (two && mode === 'game' && !busy) W.turn(v ? me : 1); }); toggle('tsound', 'sound', v => { W.sound = v; }); toggle('tvoice', 'voice', v => { if (!('speechSynthesis' in window)) $('tvoice').hidden = true; else if (!v) speechSynthesis.cancel(); });
